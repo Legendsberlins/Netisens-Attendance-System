@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-n21xlnxh00xr2-k0dzs6w1rf82b0ct_+d(^=o8wa62w_t6(lb1"
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['gatewayhospital.com', 'www.gatewayhospital.com', 'http://127.0.0.1:8000/']
 
 
 # Application definition
