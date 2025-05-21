@@ -41,11 +41,11 @@ INSTALLED_APPS = [
     "form"
 ]
 
-SESSION_COOKIE_SECURE = True
-CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True # Added for railway hosting
+CSRF_COOKIE_SECURE = True # Added for railway hosting
 
 CSRF_TRUSTED_ORIGINS = [
-    "django-app-production-d931.up.railway.app"
+    "django-app-production-d931.up.railway.app" # Added for railway hosting
 ]
 
 MIDDLEWARE = [
