@@ -66,7 +66,7 @@ ROOT_URLCONF = "gateway.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [BASE_DIR, 'templates', 'forms'],
+        "DIRS": [BASE_DIR / 'form'/ 'templates'],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
