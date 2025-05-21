@@ -48,6 +48,8 @@ CSRF_TRUSTED_ORIGINS = [
     "django-app-production-d931.up.railway.app" # Added for railway hosting
 ]
 
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https') # Added for railway hosting
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
