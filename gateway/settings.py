@@ -45,7 +45,7 @@ SESSION_COOKIE_SECURE = True # Added for railway hosting
 CSRF_COOKIE_SECURE = True # Added for railway hosting
 
 CSRF_TRUSTED_ORIGINS = [
-    "django-app-production-d931.up.railway.app" # Added for railway hosting
+    "https://django-app-production-d931.up.railway.app" # Added for railway hosting
 ]
 
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https') # Added for railway hosting
@@ -85,13 +85,12 @@ WSGI_APPLICATION = "gateway.wsgi.application"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-    }
+    'default': dj_database_url.config(
+        default = 'sqlite:///db.sqlite3',
+        conn_max_age=600,
+        ssl_require=True # Added for railway hosting
+    )
 }
-
-DATABASES['default'] = dj_database_url.config(conn_max_age=600, ssl_require=True) # Added for railway hosting
 
 
 # Password validation
