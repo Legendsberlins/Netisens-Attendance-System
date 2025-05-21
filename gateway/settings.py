@@ -26,7 +26,7 @@ SECRET_KEY = "django-insecure-n21xlnxh00xr2-k0dzs6w1rf82b0ct_+d(^=o8wa62w_t6(lb1
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['gatewayclinic.up.railway.app', 'django-app-production-d931.up.railway.app'] 
+ALLOWED_HOSTS = ['django-app-production-d931.up.railway.app'] 
 
 
 # Application definition
@@ -39,6 +39,13 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "form"
+]
+
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+CSRF_TRUSTED_ORIGINS = [
+    "django-app-production-d931.up.railway.app"
 ]
 
 MIDDLEWARE = [
