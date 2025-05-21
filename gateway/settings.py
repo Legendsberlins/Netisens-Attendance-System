@@ -25,7 +25,7 @@ SECRET_KEY = "django-insecure-n21xlnxh00xr2-k0dzs6w1rf82b0ct_+d(^=o8wa62w_t6(lb1
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['gatewayhospital.com', 'www.gatewayhospital.com', 'http://127.0.0.1:8000/', '.onrender.com']
+ALLOWED_HOSTS = ['gatewayclinic.up.railway.app'] 
 
 
 # Application definition
@@ -48,6 +48,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware" # Added for railway hosting
 ]
 
 ROOT_URLCONF = "gateway.urls"
@@ -122,3 +123,6 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+import dj_database_url
+DATABASES['default'] = dj_database_url.config(conn_max_age=600, ssl_require=True) # Added for railway hosting
