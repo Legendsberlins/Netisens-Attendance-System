@@ -1,4 +1,4 @@
-🧠 Smart Attendance System
+# 🧠 Smart Attendance System
 A web-based platform designed to simplify and automate the process of computing student attendance for each day of every month. The system records the exact time each student signs in and makes it easy for administrators to export attendance reports directly from the Django admin panel.
 
 🎯 Project Objective
