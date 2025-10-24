@@ -1,16 +1,23 @@
 from django.db import models
-from django.contrib.auth.models import User
 
-# Create your models here.
-class PatientInfo(models.Model):
-    user = models.OneToOneField(User, on_delete=models.CASCADE)
-    first_name = models.CharField(max_length=30)
-    last_name = models.CharField(max_length=30)
+class StudentInfo(models.Model):   # You can rename this to Student if you want
+    # Allow multiple registrations for the same email (no unique constraint)
+    email = models.EmailField()
+    first_name = models.CharField(max_length=100)
+    last_name = models.CharField(max_length=100)
+    age = models.PositiveIntegerField()
     date_time = models.DateTimeField()
+    address = models.CharField(max_length=255)
     referral = models.CharField(max_length=100)
-    address = models.TextField()
-    pharmacy = models.CharField(max_length=100, blank=True, null=True)  
-    age = models.IntegerField()
+    course_registered = models.CharField(max_length=100)  # NEW FIELD
 
     def __str__(self):
-        return f"{self.first_name} {self.last_name}" 
+        return f"{self.first_name} {self.last_name} {self.date_time}"
+
+COURSE_CHOICES = [
+    ('Cybersecurity', 'Cybersecurity'),
+    ('Web Development', 'Web Development'),
+    ('Data Analysis', 'Data Analysis'),
+    ('Cloud Computing', 'Cloud Computing'),
+    ('Virtual Assistant', 'Virtual Assistant'),
+]

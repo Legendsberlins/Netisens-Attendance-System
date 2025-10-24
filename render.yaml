@@ -3,7 +3,7 @@ services:
     name: django-app
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn gateway.wsgi
+    startCommand: gunicorn NetisensDB.wsgi
     envVars:
       - key: DJANGO_SETTINGS_MODULE
-        value: gateway.settings
+        value: NetisensDB.settings
